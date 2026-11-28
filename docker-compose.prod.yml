@@ -1,0 +1,17 @@
+# Production override for a single VM:
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+# Only the web container (nginx, which proxies /api, /hubs, /files) is public on port 80.
+# Postgres, API and Deplao are reachable only from the VM itself (e.g. via an SSH tunnel).
+services:
+  postgres:
+    ports: !override
+      - "127.0.0.1:5432:5432"
+  api:
+    ports: !override
+      - "127.0.0.1:8080:8080"
+  web:
+    ports: !override
+      - "80:80"
+  deplao:
+    ports: !override
+      - "127.0.0.1:27800:27800"
